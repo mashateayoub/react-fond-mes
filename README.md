@@ -41,7 +41,7 @@ Vérifier ces comportements dans le navigateur et expliquer en une phrase ce qui
 
 ### Bonus facultatif — 6 minutes
 
-Ajouter un contexte qui partage le mode d’affichage « détaillé » ou « compact ». Un bouton placé dans `App` bascule le mode. Chaque `CarteMateriel` lit le mode avec `useContext` et masque la catégorie en mode compact. Les cartes continuent de recevoir l’équipement par prop.
+Ajouter un contexte qui partage le mode d’affichage « détaillé » ou « compact » et son setter. Un bouton placé dans `Catalogue` bascule le mode via `useContext`. Chaque `CarteMateriel` lit le mode avec `useContext` et masque la catégorie en mode compact. Les cartes continuent de recevoir l’équipement par prop.
 
 ## Rendu et évaluation
 
@@ -55,3 +55,5 @@ Rendre le code et une phrase sur le cycle de vie. Les styles sont libres et sans
 | Montage, nettoyage au démontage, vérification et explication | 6 |
 | **Total** | **20** |
 | Context API fonctionnelle | **+2** |
+
+Au montage, l’effet programme le chargement du JSON après une seconde pour laisser le temps de voir « Chargement… », la saisie met à jour l’état de recherche et filtre les cartes sans nouvelle requête, et le démontage annule le délai ou la requête en cours.

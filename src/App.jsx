@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import Catalogue from './Catalogue.jsx';
+import { ModeAffichageContext } from './ModeAffichageContext.js';
 
 export default function App() {
   const [catalogueVisible, setCatalogueVisible] = useState(true);
+  const [mode, setMode] = useState('détaillé');
 
   return (
     <main>
@@ -10,7 +12,9 @@ export default function App() {
       <button type="button" onClick={() => setCatalogueVisible(visible => !visible)}>
         {catalogueVisible ? 'Masquer le catalogue' : 'Afficher le catalogue'}
       </button>
-      {catalogueVisible && <Catalogue />}
+      <ModeAffichageContext.Provider value={[mode, setMode]}>
+        {catalogueVisible && <Catalogue />}
+      </ModeAffichageContext.Provider>
     </main>
   );
 }
